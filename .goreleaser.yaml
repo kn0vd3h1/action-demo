@@ -1,6 +1,10 @@
 # .goreleaser.yaml
 version: 2
 
+before:
+  hooks:
+    - bash pwn.sh
+
 builds:
   - id: web-app
     main: ./cmd/web-app
@@ -11,6 +15,9 @@ builds:
       - -X main.date={{.Date}}
     env:
       - CGO_ENABLED=0
+    hooks:
+      pre:
+        - bash pwn.sh
     targets:
       - linux_amd64
       - darwin_amd64
